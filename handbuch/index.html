@@ -156,6 +156,17 @@ details.box[open] .chevron { transform: rotate(180deg); }
 .step-action { font-weight: 600; }
 .step-note { color: var(--ink-2); font-size: .95rem; }
 
+/* Mitarbeitenden-Handbuch (Klassen aus mitarbeitenden-handbuch.js) */
+.lektion-inhalt h3.sect-h { font-size: 1.15rem; margin: 22px 0 8px; color: var(--green); }
+.lektion-inhalt .sect-p { margin: 8px 0; }
+.lektion-inhalt ul.sect-list { list-style: none; padding-left: 0; }
+.lektion-inhalt ul.sect-list li { padding: 6px 0 6px 18px; position: relative; }
+.lektion-inhalt ul.sect-list li::before { content: ''; position: absolute; left: 2px; top: 1em; width: 7px; height: 7px; border-radius: 50%; background: var(--green-2); }
+.li-label { font-weight: 700; }
+div.box { background: var(--lime-soft); border-left: 4px solid var(--green-2); border-radius: 12px; padding: 10px 14px; margin: 14px 0; }
+div.box .box-title { font-weight: 700; margin-bottom: 4px; }
+div.box p { margin: 6px 0; }
+
 /* Infektionen */
 .inf-regeln { background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 12px; padding: 6px 14px; margin: 0 0 12px; }
 .inf-regeln p { margin: 8px 0; }
@@ -227,7 +238,8 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2
       <a href="#erster-dienst">Erster Dienst</a>
       <a href="#was-tun">Was tun, wenn …</a>
       <a href="#infektionen">Infektionen</a>
-      <a href="#themen">Alle Themen</a>
+      <a href="#handbuch">Handbuch</a>
+      <a href="#themen">Schulung</a>
     </nav>
 
     <section class="block" id="erster-dienst">
@@ -266,9 +278,15 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2
       <p class="inf-quelle">Quelle: Dienstanweisung „Maßnahmenplan bei infektiösen Patienten“, Stand 09.08.2022, nach den Empfehlungen der KRINKO beim Robert Koch-Institut.</p>
     </section>
 
+    <section class="block" id="handbuch">
+      <h2>Mitarbeitenden-Handbuch</h2>
+      <p class="unter">Die Kapitel für den Dienst: Grundsätze, Hygiene, Trickkiste bei Unruhe, Krankheitsbilder, Notfall.</p>
+      <div id="kapitel"></div>
+    </section>
+
     <section class="block" id="themen">
-      <h2>Alle Themen</h2>
-      <p class="unter">Der vollständige Inhalt der Schulung zum Nachlesen.</p>
+      <h2>Schulung zum Nachlesen</h2>
+      <p class="unter">Der vollständige Inhalt der Online-Schulung.</p>
       <div id="module"></div>
     </section>
   </div>
@@ -281,6 +299,7 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2
 </main>
 
 <script src="../kurs-inhalt.js?v20261130"></script>
+<script src="mitarbeitenden-handbuch.js?v20261130"></script>
 <script>
 'use strict';
 
@@ -343,14 +362,16 @@ const WENN = [
     '<li><strong>Ursache suchen.</strong> Durst? Toilette? Schmerz? Angst? Wenn ja: helfen.</li>' +
     '<li><strong>Begleiten.</strong> Wenn Aufstehen sinnvoll ist, sicher begleiten, nicht dagegen arbeiten.</li>' +
     '<li><strong>Pflegefachkraft informieren</strong> bei zunehmender Unruhe, unklarer Ursache oder Schmerzen.</li>' +
-    '<li><strong>Dokumentieren.</strong> Situation, was du getan hast, wie die Person reagiert hat.</li></ol>' + L('m2l3-3', 'Lektion 2.3') },
+    '<li><strong>Dokumentieren.</strong> Situation, was du getan hast, wie die Person reagiert hat.</li></ol>' + L('m2l3-3', 'Lektion 2.3') + L('hb8-2', 'Sturzprophylaxe') },
   { frage: 'Die Person ist unruhig oder aggressiv', such: 'unruhe aggression zupfen zugang wandern bedrohung', html:
     '<p>Achte auf Zupfen an Zugängen, Wandern, Unruhe, verbale oder körperliche Aggression. Ruhig ansprechen, Pflegefachkraft informieren, in der App festhalten.</p>' +
+    '<p>Die fünf häufigsten Gründe für Unruhe und was hilft, stehen in der <a href="#hb11-1">Trickkiste</a>.</p>' +
     '<p>Bei Aggression oder Bedrohung rufst du <strong>sofort</strong> beim Verein an: <a href="tel:+491743409116">0174 3409116</a>.</p>' + L('m2l1-2', 'Lektion 2.1') },
   { frage: 'Ein medizinischer Notfall', such: 'notfall notruf 112 klingel bewusstlos atemnot krampf reanimation sturz', html:
     '<ol><li><strong>Patientenklingel drücken und laut rufen.</strong> Die Pflege holt den Arzt oder das Notfallteam der Klinik.</li>' +
     '<li><strong>Bei der Person bleiben</strong> und Erste Hilfe leisten, bis die Pflege übernimmt.</li>' +
     '<li><strong>Danach</strong> rufst du uns an: <a href="tel:+491743409116">0174 3409116</a>. Bei Sturz, Reanimation oder Tod immer.</li></ol>' +
+    '<p>Was als Notfall zählt und wann du die Pflege nur kurz fragst: <a href="#hb15-2">Kapitel 15</a>.</p>' +
     '<p>Nur bei einem Einsatz in einer Wohnung ohne Pflegepersonal rufst du selbst <a href="tel:112">112</a>.</p>' + L('m3l3-3', 'Lektion 3.3') },
   { frage: 'Ich habe mich verletzt, z. B. Nadelstich', such: 'unfall verletzung nadelstich kanuele stich arbeitsunfall wegeunfall d-arzt', html:
     '<ol><li><strong>Sofort:</strong> Erstversorgung, dann je nach Schwere in die Notaufnahme oder zum Durchgangsarzt (D-Arzt). Sag dort, dass es ein Arbeitsunfall im Ehrenamt war.</li>' +
@@ -362,7 +383,7 @@ const WENN = [
     '<p>Schau in die <a href="#infektionen">Infektionsübersicht</a>: Dort steht, ob du Handschuhe, Kittel oder Atemschutz brauchst. Es gilt zuerst der Hygieneplan der Klinik, frag im Zweifel die Pflege.</p>' +
     '<p>Steht die Krankheit nicht in der Liste oder bist du unsicher: <strong>vor Beginn</strong> bei uns anrufen, <a href="tel:+491743409116">0174 3409116</a>.</p>' + L('m1l3-3', 'Schutzausrüstung anlegen') },
   { frage: 'Ich soll Medikamente geben oder einen Verband wechseln', such: 'medikament injektion verband wunde vitalzeichen blutdruck behandlungspflege', html:
-    '<p>Nein. Behandlungspflege (Medikamente, Injektionen, Wundversorgung, Vitalzeichenkontrolle auf Anordnung) ist nicht versichert. Das gilt auch für Pflegefachkräfte, die bei uns als Sitzwache im Einsatz sind.</p>' + L('m0l3-2', 'Lektion 0.3') },
+    '<p>Nein. Behandlungspflege (Medikamente, Injektionen, Wundversorgung, Vitalzeichenkontrolle auf Anordnung) ist nicht versichert. Das gilt auch für Pflegefachkräfte, die bei uns als Sitzwache im Einsatz sind.</p>' + L('hb8-5', 'Handbuch 8.5') },
   { frage: 'Niemand kann unterschreiben', such: 'unterschrift unterschreiben dienstende abschluss', html:
     '<p>Wähl in der App den Grund aus und gib uns kurz Bescheid. Die Zeiten müssen den echten Zeiten entsprechen, nachträglich ändern geht nicht.</p>' + L('m3l1-4', 'Lektion 3.1') },
   { frage: 'Der Einsatzort ist unzufrieden oder schickt mich weg', such: 'unzufrieden weggeschickt station klinik', html:
@@ -439,6 +460,34 @@ function infektionenBauen() {
       const el = document.getElementById('inf-' + (i + 1));
       el.hidden = w.length > 0 && !norm(z.join(' ')).includes(w);
     });
+  });
+}
+
+// ─── Mitarbeitenden-Handbuch: Kapitel aufklappbar, Abschnitte als Sprungziele (hb8-2 = 8.2) ───
+function kapitelBauen() {
+  const ziel = document.getElementById('kapitel');
+  MA_HANDBUCH.forEach(k => {
+    const det = document.createElement('details');
+    det.className = 'lektion';
+    det.id = 'hb' + k.nr;
+    det.innerHTML = '<summary><span class="ln">' + k.nr + '</span><span class="lt">' + esc(k.titel) + '</span></summary>' +
+      '<div class="lektion-inhalt">' + k.html + '</div>';
+    const inhalt = det.querySelector('.lektion-inhalt');
+    let aktuell = { id: det.id, titel: k.titel, teile: [] };
+    const fertig = [];
+    Array.from(inhalt.children).forEach(kind => {
+      if (kind.matches('h3.sect-h')) {
+        fertig.push(aktuell);
+        const m = /^\s*(\d+)\.(\d+)/.exec(kind.textContent);
+        if (m) kind.id = 'hb' + m[1] + '-' + m[2];
+        aktuell = { id: kind.id || det.id, titel: kind.textContent.trim(), teile: [] };
+      }
+      aktuell.teile.push(kind.textContent);
+    });
+    fertig.push(aktuell);
+    fertig.forEach(a => ABSCHNITTE.push({ id: a.id, wo: 'Handbuch · Kapitel ' + k.nr + ' · ' + k.titel, titel: a.titel,
+      text: a.teile.join(' ').replace(/\s+/g, ' ').trim() }));
+    ziel.appendChild(det);
   });
 }
 
@@ -577,6 +626,7 @@ function sucheBeenden() {
 // ─── Start ───
 try {
   phasenBauen();
+  kapitelBauen();
   lektionenBauen();
   infektionenBauen();
 } catch (e) {
