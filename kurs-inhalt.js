@@ -1199,7 +1199,7 @@ const LESSON_CONTENT = {
 
     <h2 class="section"><span class="num">2.</span>Dein Vorgehen</h2>
     <ol class="clean">
-      <li><strong>Sofort</strong> &mdash; Erstversorgung, ggf. Notruf 112, Notaufnahme oder Durchgangsarzt (D-Arzt), je nach Schwere. Sag dort, dass es ein Arbeitsunfall im Ehrenamt war.</li>
+      <li><strong>Sofort</strong> &mdash; Erstversorgung, dann je nach Schwere in die Notaufnahme oder zum Durchgangsarzt (D-Arzt). Sag dort, dass es ein Arbeitsunfall im Ehrenamt war.</li>
       <li><strong>Zeitnah</strong> &mdash; Meldung an den Vorstand. Wir machen die <em>Unfallanzeige</em> an die BGW.</li>
       <li><strong>Danach</strong> &mdash; schriftliche Dokumentation: Was, Wann, Wo, Wie, Wer war dabei?</li>
     </ol>
@@ -1366,8 +1366,10 @@ const LESSON_CONTENT = {
 
     <h2 class="section"><span class="num">3.</span>Im Notfall</h2>
 
-    <p>Im Dienst holst Du zuerst Hilfe vor Ort: die Pflege (Patientenklingel) oder den
-    Notruf 112. Danach rufst Du uns an.</p>
+    <p>Im Dienst holst Du zuerst Hilfe vor Ort: Patientenklingel drücken und laut rufen.
+    In der Klinik oder Einrichtung holt die Pflege den Arzt oder das Notfallteam. Nur bei einem
+    Einsatz in einer Wohnung ohne Pflegepersonal rufst Du selbst den Notruf 112.
+    Danach rufst Du uns an.</p>
 
     <details class="box laie">
       <summary>

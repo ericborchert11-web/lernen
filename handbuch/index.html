@@ -65,6 +65,7 @@ h1, h2, h3 { font-family: 'Bricolage Grotesque', Georgia, serif; line-height: 1.
 .notfall { background: var(--warn-soft); border-left: 5px solid var(--warn); border-radius: 12px;
   padding: 14px 16px; margin: 18px 0 12px; }
 .notfall strong { color: var(--warn); }
+.notfall .klein { display: block; font-size: 15px; margin-top: 6px; color: var(--ink-2); }
 .kontakt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 8px; }
 .kontakt a { display: block; text-align: center; text-decoration: none; font-weight: 700; padding: 14px 10px;
   border-radius: 12px; background: var(--green-soft); color: var(--ink); border: 1px solid var(--line); }
@@ -155,6 +156,23 @@ details.box[open] .chevron { transform: rotate(180deg); }
 .step-action { font-weight: 600; }
 .step-note { color: var(--ink-2); font-size: .95rem; }
 
+/* Infektionen */
+.inf-regeln { background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 12px; padding: 6px 14px; margin: 0 0 12px; }
+.inf-regeln p { margin: 8px 0; }
+.inf-filter { width: 100%; font: inherit; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); margin: 4px 0 6px; }
+.inf { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 8px 0; }
+.inf h3 { margin: 0; font-size: 1.1rem; }
+.inf .erreger { color: var(--ink-3); font-size: 15px; margin: 0 0 8px; }
+.inf .weg { font-size: 15px; color: var(--ink-2); margin: 0 0 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
+.chip { font-size: 14px; font-weight: 700; border-radius: 999px; padding: 3px 10px; background: var(--green-soft); color: var(--ink); }
+.chip.stark { background: var(--warn-soft); color: var(--warn); }
+.chip.basis { background: var(--sand); color: var(--ink-2); font-weight: 600; }
+.inf dl { margin: 6px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 15px; }
+.inf dt { color: var(--ink-3); }
+.inf dd { margin: 0; }
+.inf-quelle { font-size: 14px; color: var(--ink-3); }
+
 /* Suche */
 #treffer { display: none; margin: 18px 0; }
 body.sucht #treffer { display: block; }
@@ -194,7 +212,8 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2
 <main class="wrap" id="main">
 
   <div class="notfall" id="notfall">
-    <strong>Notfall:</strong> Zuerst Hilfe vor Ort holen: die Pflege (Patientenklingel) oder den Notruf <a href="tel:112"><strong>112</strong></a>. Danach rufst du uns an. Die App kommt erst danach.
+    <strong>Notfall:</strong> Patientenklingel drücken und laut um Hilfe rufen. Die Pflege holt Arzt oder Notfallteam. Bleib bei der Person und leiste Erste Hilfe. Danach rufst du uns an, die App kommt zuletzt.
+    <span class="klein">Nur in einer Wohnung ohne Pflegepersonal rufst du selbst <a href="tel:112">112</a>.</span>
   </div>
   <div class="kontakt">
     <a href="tel:+491743409116">Verein anrufen<span>0174 3409116</span></a>
@@ -207,6 +226,7 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2
     <nav class="sprung" aria-label="Abschnitte">
       <a href="#erster-dienst">Erster Dienst</a>
       <a href="#was-tun">Was tun, wenn …</a>
+      <a href="#infektionen">Infektionen</a>
       <a href="#themen">Alle Themen</a>
     </nav>
 
@@ -220,6 +240,30 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2
       <h2>Was tun, wenn …</h2>
       <p class="unter">Antippen, kurz lesen, handeln.</p>
       <div class="wenn" id="wenn"></div>
+    </section>
+
+    <section class="block" id="infektionen">
+      <h2>Infektionen und Schutzmaßnahmen</h2>
+      <p class="unter">Welcher Schutz bei welcher Krankheit. Erreger oder Krankheit eintippen.</p>
+      <div class="inf-regeln">
+        <p><strong>Zuerst gilt der Hygieneplan der Klinik oder Einrichtung.</strong> Frag die Pflege, wenn du ihn nicht kennst.</p>
+        <p>Steht die Krankheit nicht in dieser Liste oder bist du unsicher, wie du dich schützen sollst: <strong>vor Beginn</strong> bei uns anrufen, <a href="tel:+491743409116">0174 3409116</a>. Deine Sicherheit geht vor.</p>
+        <p>Schwangere betreuen keine Menschen mit Infektionskrankheiten.</p>
+      </div>
+      <input type="search" id="inf-filter" class="inf-filter" placeholder="z. B. Noro, MRSA, Krätze, Grippe" autocomplete="off" aria-label="Infektionen filtern">
+      <div id="inf-liste"></div>
+      <details class="box inf-begriffe">
+        <summary><div class="box-icon">?</div><div><span class="box-label">Was heißt das?</span><span>Begriffe in der Übersicht</span></div><span class="chevron">▾</span></summary>
+        <div class="box-content">
+          <p><strong>Basishygiene:</strong> Dienstkleidung, hygienische Händedesinfektion, Schutzausrüstung bei möglichem Kontakt mit infektiösem Material.</p>
+          <p><strong>MNS:</strong> Mund-Nasen-Schutz. <strong>MNS 2:</strong> direkt anliegender, mehrlagiger Mund-Nasen-Schutz. <strong>FFP2:</strong> Atemschutzmaske mit Filter, auf den Aufdruck „FFP2“ achten.</p>
+          <p><strong>Kontakt:</strong> Übertragung über Hände und Flächen. <strong>Tröpfchen:</strong> beim Husten, Niesen, Sprechen. <strong>Aerosol:</strong> über die Luft. <strong>Parenteral:</strong> über Blut, zum Beispiel bei einer Stichverletzung.</p>
+          <p><strong>Isolierung:</strong> Die Person liegt getrennt von anderen. <strong>Kohortenisolierung:</strong> Mehrere Menschen mit demselben Erreger liegen zusammen.</p>
+          <p><strong>Kolonisierung:</strong> Der Erreger ist da, macht aber keine Beschwerden (z. B. MRSA).</p>
+          <p><strong>Viruzid:</strong> Desinfektionsmittel, das auch Viren abtötet. <strong>Ikterus:</strong> Gelbfärbung der Haut („Gelbsucht“).</p>
+        </div>
+      </details>
+      <p class="inf-quelle">Quelle: Dienstanweisung „Maßnahmenplan bei infektiösen Patienten“, Stand 09.08.2022, nach den Empfehlungen der KRINKO beim Robert Koch-Institut.</p>
     </section>
 
     <section class="block" id="themen">
@@ -236,7 +280,7 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2
   </p>
 </main>
 
-<script src="../kurs-inhalt.js?v20261128"></script>
+<script src="../kurs-inhalt.js?v20261130"></script>
 <script>
 'use strict';
 
@@ -273,7 +317,7 @@ const PHASEN = [
   { titel: 'Am Bett', punkte: [
     ['„Einsatz beginnen“ tippst du erst, wenn du wirklich am Bett bist, nicht schon unterwegs.', 'm3l1-1'],
     ['Hände desinfizieren vor dem Patientenkontakt: 3 bis 5 ml, mindestens 30 Sekunden, nie auf nassen Händen.', 'm1l2-2'],
-    ['Bekannte Erregersituation? Dann vor dem Betreten Schutzausrüstung anlegen, Handschuhe als Letztes.', 'm1l3-3'],
+    ['Hat die Person eine Infektion (z. B. MRSA, Noro)? Schau in die <a href="#infektionen">Infektionsübersicht</a>, welcher Schutz nötig ist, und leg die Schutzausrüstung vor dem Betreten an, Handschuhe als Letztes.', 'm1l3-3'],
     ['Kleinigkeiten verhindern Stürze: Klingel in Reichweite, Brille auf dem Nachttisch, Schuhe am Bett.', 'm2l1-2'],
   ]},
   { titel: 'Während des Dienstes', punkte: [
@@ -303,14 +347,20 @@ const WENN = [
   { frage: 'Die Person ist unruhig oder aggressiv', such: 'unruhe aggression zupfen zugang wandern bedrohung', html:
     '<p>Achte auf Zupfen an Zugängen, Wandern, Unruhe, verbale oder körperliche Aggression. Ruhig ansprechen, Pflegefachkraft informieren, in der App festhalten.</p>' +
     '<p>Bei Aggression oder Bedrohung rufst du <strong>sofort</strong> beim Verein an: <a href="tel:+491743409116">0174 3409116</a>.</p>' + L('m2l1-2', 'Lektion 2.1') },
-  { frage: 'Ein medizinischer Notfall', such: 'notfall notruf 112 klingel', html:
-    '<p>Zuerst Hilfe vor Ort: die Pflege (Patientenklingel) oder den Notruf <a href="tel:112">112</a>. Danach rufst du uns an. Die App kommt erst danach.</p>' + L('m3l3-3', 'Lektion 3.3') },
+  { frage: 'Ein medizinischer Notfall', such: 'notfall notruf 112 klingel bewusstlos atemnot krampf reanimation sturz', html:
+    '<ol><li><strong>Patientenklingel drücken und laut rufen.</strong> Die Pflege holt den Arzt oder das Notfallteam der Klinik.</li>' +
+    '<li><strong>Bei der Person bleiben</strong> und Erste Hilfe leisten, bis die Pflege übernimmt.</li>' +
+    '<li><strong>Danach</strong> rufst du uns an: <a href="tel:+491743409116">0174 3409116</a>. Bei Sturz, Reanimation oder Tod immer.</li></ol>' +
+    '<p>Nur bei einem Einsatz in einer Wohnung ohne Pflegepersonal rufst du selbst <a href="tel:112">112</a>.</p>' + L('m3l3-3', 'Lektion 3.3') },
   { frage: 'Ich habe mich verletzt, z. B. Nadelstich', such: 'unfall verletzung nadelstich kanuele stich arbeitsunfall wegeunfall d-arzt', html:
-    '<ol><li><strong>Sofort:</strong> Erstversorgung, je nach Schwere Notruf 112, Notaufnahme oder Durchgangsarzt (D-Arzt). Sag dort, dass es ein Arbeitsunfall im Ehrenamt war.</li>' +
+    '<ol><li><strong>Sofort:</strong> Erstversorgung, dann je nach Schwere in die Notaufnahme oder zum Durchgangsarzt (D-Arzt). Sag dort, dass es ein Arbeitsunfall im Ehrenamt war.</li>' +
     '<li><strong>Nadelstich:</strong> Blutung fördern (nicht aussaugen), 1 bis 2 Minuten, mit Desinfektionsmittel spülen, sofort in die Notaufnahme oder zum D-Arzt. Die Entscheidung über eine Prophylaxe eilt.</li>' +
     '<li><strong>Zeitnah</strong> dem Vorstand melden, auch Kleinigkeiten. Wir machen die Unfallanzeige an die BGW.</li></ol>' + L('m2l4-2', 'Lektion 2.4') },
   { frage: 'Mir fällt ein Bettgitter oder eine Fixierung auf', such: 'fem fixierung bettgitter gurt freiheitsentziehend', html:
     '<p>Freiheitsentziehende Maßnahmen sind nur mit Einwilligung der Person oder Genehmigung des Betreuungsgerichts erlaubt. Du wendest nie selbst eine an. Fällt dir eine auf: Pflegefachkraft ansprechen und uns Bescheid geben.</p>' + L('m2l3-1', 'Lektion 2.3') },
+  { frage: 'Die Person hat eine Infektion', such: 'infektion isolation isolierzimmer mrsa noro keim ansteckend psa', html:
+    '<p>Schau in die <a href="#infektionen">Infektionsübersicht</a>: Dort steht, ob du Handschuhe, Kittel oder Atemschutz brauchst. Es gilt zuerst der Hygieneplan der Klinik, frag im Zweifel die Pflege.</p>' +
+    '<p>Steht die Krankheit nicht in der Liste oder bist du unsicher: <strong>vor Beginn</strong> bei uns anrufen, <a href="tel:+491743409116">0174 3409116</a>.</p>' + L('m1l3-3', 'Schutzausrüstung anlegen') },
   { frage: 'Ich soll Medikamente geben oder einen Verband wechseln', such: 'medikament injektion verband wunde vitalzeichen blutdruck behandlungspflege', html:
     '<p>Nein. Behandlungspflege (Medikamente, Injektionen, Wundversorgung, Vitalzeichenkontrolle auf Anordnung) ist nicht versichert. Das gilt auch für Pflegefachkräfte, die bei uns als Sitzwache im Einsatz sind.</p>' + L('m0l3-2', 'Lektion 0.3') },
   { frage: 'Niemand kann unterschreiben', such: 'unterschrift unterschreiben dienstende abschluss', html:
@@ -322,6 +372,75 @@ const WENN = [
   { frage: 'Ich bin mir unsicher', such: 'unsicher frage hilfe', html:
     '<p>Frag die Pflegefachkraft und halte Rücksprache. Lieber einmal zu viel gefragt als einmal zu wenig. Bei allem anderen: <a href="tel:+491743409116">0174 3409116</a>.</p>' + L('m2l1-2', 'Lektion 2.1') },
 ];
+
+// ─── Infektionen: Dienstanweisung „Maßnahmenplan bei infektiösen Patienten“ (09.08.2022) ───
+// [Erreger, Krankheit, Übertragung, Unterbringung, Basishygiene, Handschuhe, Kittel, Atemschutz, Dauer, Bemerkung, Suchwörter]
+const INF = [
+  ['Clostridium difficile', 'Enteritis (Darmentzündung)', 'Kontakt', 'Isolierzimmer', 0, 1, 1, '', 'Dauer der Symptome + mindestens 48 Std.', 'Spezielle Händehygiene: erst Hände desinfizieren, dann waschen!', 'clostridien durchfall cdiff'],
+  ['Epstein-Barr-Virus', 'Mononukleose (Pfeiffersches Drüsenfieber)', 'Tröpfchen', 'Standard', 1, 0, 0, '', '', '', 'pfeiffer'],
+  ['FSME-Virus', 'Frühsommer-Meningoenzephalitis', 'Zecken (nicht von Mensch zu Mensch)', 'Standard', 0, 0, 0, '', '', '', 'zecke'],
+  ['HAV', 'Hepatitis A', 'Kontakt (fäkal-oral)', 'Isolierzimmer', 1, 0, 0, '', '1 Woche nach Auftreten der Gelbsucht', 'Viruzides Händedesinfektionsmittel. Impfung für medizinisches Personal zwingend. Infektiöser Abfall: Blut', 'leber gelbsucht'],
+  ['HBV', 'Hepatitis B', 'Parenteral (Blut)', 'Standard', 1, 0, 0, '', '', 'Impfung für medizinisches Personal zwingend. Infektiöser Abfall: Blut', 'leber'],
+  ['HCV', 'Hepatitis C', 'Parenteral (Blut)', 'Standard', 1, 0, 0, '', '', 'Infektiöser Abfall: Blut', 'leber'],
+  ['HDV', 'Hepatitis D', 'Parenteral (Blut)', 'Standard', 1, 1, 0, '', '', 'Infektiöser Abfall: Blut', 'leber'],
+  ['HEV', 'Hepatitis E', 'Kontakt', 'Isolierzimmer', 0, 1, 1, '', '', 'Händehygiene mit viruzidem Desinfektionsmittel', 'leber'],
+  ['HHV 6 bis HHV 8', 'laut Vorlage „Hepatitis H“', 'Kontakt', 'Standard', 1, 0, 0, '', '', 'Händehygiene mit viruzidem Desinfektionsmittel', 'herpes'],
+  ['Herpes-simplex-Virus I und II', 'Lippenherpes, Genitalherpes, Meningitis', 'Kontakt', 'Standard', 1, 0, 0, '', '', 'Händehygiene mit viruzidem Desinfektionsmittel', 'herpes lippe'],
+  ['HIV', 'Aids', 'Parenteral (Blut)', 'Standard', 1, 0, 0, '', '', 'Infektiöser Abfall: Blut', 'aids'],
+  ['Influenza A und B', 'Grippe', 'Tröpfchen', 'Isolierzimmer', 0, 1, 1, 'MNS 2', '7 Tage nach Beginn der Symptome', 'Schutzbrille! Impfung möglich', 'grippe influenza'],
+  ['Läuse', 'Pediculosis', 'Kontakt', 'Isolierzimmer', 0, 1, 1, '', '', '', 'laeuse kopflaeuse'],
+  ['Legionellen', 'Lungenentzündung', 'nicht von Mensch zu Mensch (verseuchtes Trinkwasser)', 'Standard', 1, 0, 0, '', '', '', 'pneumonie lunge'],
+  ['Masernvirus', 'Masern', 'Aerosol (Luft)', 'Isolierzimmer mit Vorraum', 0, 1, 1, 'ja', '4 Tage nach Beginn des Ausschlags', 'Schutzbrille! Nur Mitarbeitende mit Impfschutz', 'masern morbilli'],
+  ['4MRGN', 'gegen 4 Antibiotikagruppen resistente Erreger', 'Atemwege betroffen: Aerosol, sonst Kontakt', 'Isolierung', 0, 1, 1, 'bei Infektion der Atemwege', '', '', 'mrgn multiresistent keim'],
+  ['MRSA', 'meist „nur“ besiedelt (kolonisiert)', 'Atemwege betroffen: Aerosol, sonst Kontakt', 'Einzelzimmer oder Kohortenisolierung', 0, 1, 1, 'bei Infektion der Atemwege', '', 'Wichtig ist, wo die Person besiedelt ist. Betroffene Stellen, z. B. Wunden, müssen abgedeckt sein. Sind die Atemwege betroffen, trägt die Person außerhalb ihres Zimmers einen MNS.', 'mrsa multiresistent keim staphylococcus'],
+  ['Mumpsvirus', 'Mumps', 'Tröpfchen', 'Isolierzimmer', 0, 1, 1, 'MNS 2', '9 Tage nach Beginn der Symptome', 'Nur Mitarbeitende mit Impfschutz', 'mumps'],
+  ['Mycobacterium tuberculosis', 'Offene Tuberkulose', 'Aerosol (Luft)', 'Isolierzimmer', 0, 1, 1, 'FFP2', '21 Tage nach Beginn einer wirksamen Therapie und klinischer und radiologischer Besserung', 'Infektiöser Abfall: Sputum, Urin, Stuhl', 'tbc tuberkulose offen'],
+  ['Mycobacterium tuberculosis', 'Geschlossene Tuberkulose', 'Aerosol (Luft)', 'Standard', 1, 0, 0, '', '', 'Infektiöser Abfall: Sputum, Urin, Stuhl', 'tbc tuberkulose geschlossen'],
+  ['Norovirus', 'Magen-Darm-Infekt ohne Erbrechen', 'Kontakt', 'Isolierzimmer', 0, 1, 1, '', 'Dauer der Symptome + mindestens 48 Std.', 'Händehygiene mit viruzidem Desinfektionsmittel', 'noro durchfall gastroenteritis'],
+  ['Norovirus', 'Magen-Darm-Infekt mit Erbrechen', 'Kontakt, Tröpfchen', 'Isolierzimmer', 0, 1, 1, 'MNS 2', 'Dauer der Symptome + mindestens 48 Std.', 'Händehygiene mit viruzidem Desinfektionsmittel', 'noro erbrechen durchfall gastroenteritis'],
+  ['Rötelnvirus', 'Röteln', 'Tröpfchen', 'Isolierzimmer', 0, 1, 1, 'MNS 2', '', 'Nur geimpfte Mitarbeitende', 'roeteln rubeola'],
+  ['Rotavirus', 'Magen-Darm-Infekt', 'Kontakt', 'Isolierzimmer', 0, 1, 1, '', 'Dauer der Symptome + mindestens 48 Std.', 'Händehygiene mit viruzidem Desinfektionsmittel. Infektiöser Abfall: Sputum, Urin, Stuhl, Galle', 'rota durchfall gastroenteritis'],
+  ['Salmonellen (Typhus, Paratyphus)', 'Sepsis, Darmentzündung', 'Kontakt', 'Isolierzimmer bei diffusen Durchfällen', 1, 0, 0, '', '', 'Infektiöser Abfall: Sputum, Urin, Stuhl, Galle', 'salmonellen durchfall typhus'],
+  ['Sarcoptes scabiei', 'Krätze (Skabies)', 'Kontakt', 'Isolierzimmer', 0, 1, 1, '', '24 Std. nach Beginn einer wirksamen Therapie', '', 'kraetze skabies milben'],
+  ['SARS-CoV-2', 'Corona (Covid-19)', 'Aerosol, Kontakt', 'Isolierzimmer', 0, 1, 1, 'FFP2', '', 'Aktuelle Empfehlungen der Gesundheitsämter beachten', 'corona covid'],
+  ['Streptokokken Gruppe A', 'Scharlach', 'Kontakt, Tröpfchen, Aerosol', 'Isolierzimmer', 0, 1, 1, 'FFP2', 'bis 24 Std. nach Antibiotikagabe', '', 'scharlach'],
+  ['Varizella-Zoster-Virus', 'Windpocken', 'Aerosol (Luft)', 'Isolierzimmer mit Vorraum', 0, 1, 1, 'FFP2', 'bis die Bläschen trocken und verkrustet sind', '', 'windpocken varizellen'],
+  ['Varizella-Zoster-Virus', 'Gürtelrose (Herpes Zoster)', 'Kontakt', 'Isolierzimmer', 0, 1, 1, '', '', '', 'guertelrose zoster'],
+  ['Vancomycin-resistente Enterokokken (VRE)', 'meist „nur“ besiedelt (kolonisiert)', '', 'Kohortenisolierung', 0, 1, 1, '', 'bis negative Nachweise vorliegen', '', 'vre multiresistent keim'],
+];
+
+function infektionenBauen() {
+  const liste = document.getElementById('inf-liste');
+  liste.innerHTML = INF.map(([erreger, krankheit, weg, raum, basis, hand, kittel, atem, dauer, bem], i) => {
+    const chips = [];
+    if (hand) chips.push('<span class="chip">Handschuhe</span>');
+    if (kittel) chips.push('<span class="chip">Schutzkittel</span>');
+    if (atem) chips.push('<span class="chip' + (/FFP2|ja/.test(atem) ? ' stark' : '') + '">' + (atem === 'ja' ? 'Atemschutz' : 'Atemschutz: ' + esc(atem)) + '</span>');
+    if (!chips.length) chips.push('<span class="chip basis">Basishygiene genügt</span>');
+    else if (basis) chips.unshift('<span class="chip basis">Basishygiene</span>');
+    // Bei reiner Besiedlung (MRSA, VRE) ist der Erreger das Stichwort, nicht die Krankheit.
+    const besiedelt = /^meist/.test(krankheit);
+    return '<article class="inf" id="inf-' + (i + 1) + '"><h3>' + esc(besiedelt ? erreger : krankheit) + '</h3>' +
+      '<p class="erreger">' + esc(besiedelt ? krankheit : erreger) + '</p>' +
+      '<div class="chips">' + chips.join('') + '</div>' +
+      '<dl>' + (weg ? '<dt>Übertragung</dt><dd>' + esc(weg) + '</dd>' : '') +
+      '<dt>Unterbringung</dt><dd>' + esc(raum) + '</dd>' +
+      (dauer ? '<dt>Wie lange</dt><dd>' + esc(dauer) + '</dd>' : '') +
+      (bem ? '<dt>Wichtig</dt><dd>' + esc(bem) + '</dd>' : '') + '</dl></article>';
+  }).join('');
+  INF.forEach(([erreger, krankheit, weg, raum, basis, hand, kittel, atem, dauer, bem, such], i) => ABSCHNITTE.unshift({
+    id: 'inf-' + (i + 1), wo: 'Infektionen und Schutzmaßnahmen', titel: krankheit + ' (' + erreger + ')', schnell: true,
+    text: [erreger, krankheit, such, weg, raum, hand ? 'Handschuhe' : '', kittel ? 'Schutzkittel' : '', atem ? 'Atemschutz ' + atem : '', dauer, bem].join(' ')
+  }));
+  const filter = document.getElementById('inf-filter');
+  filter.addEventListener('input', () => {
+    const w = norm(filter.value.trim());
+    INF.forEach((z, i) => {
+      const el = document.getElementById('inf-' + (i + 1));
+      el.hidden = w.length > 0 && !norm(z.join(' ')).includes(w);
+    });
+  });
+}
 
 // ─── Lektionen aus kurs-inhalt.js aufbereiten ───
 function praxisStatisch(root) {
@@ -459,8 +578,9 @@ function sucheBeenden() {
 try {
   phasenBauen();
   lektionenBauen();
+  infektionenBauen();
 } catch (e) {
-  document.getElementById('standard').innerHTML = '<p class="notfall">Das Handbuch konnte nicht geladen werden. Bitte Seite neu laden. Im Notfall: Pflege rufen oder 112, danach 0174 3409116.</p>';
+  document.getElementById('standard').innerHTML = '<p class="notfall">Das Handbuch konnte nicht geladen werden. Bitte Seite neu laden. Im Notfall: Patientenklingel, Pflege rufen, danach 0174 3409116.</p>';
 }
 
 const inp = document.getElementById('suche');
