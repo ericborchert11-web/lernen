@@ -1376,6 +1376,29 @@ details.box.fach .box-icon { background: var(--green); color: var(--lime); }
 }
 .cert-btn:hover { background: var(--green-deep); }
 .cert-btn.secondary { background: var(--paper); color: var(--green); border: 1.5px solid var(--green); }
+.cert-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.cert-name-box {
+  max-width: 520px; margin: 24px auto 0; padding: 18px 20px;
+  border: 1.5px solid var(--green); border-radius: var(--radius-sm); background: var(--paper);
+}
+.cert-name-box label { display: block; font-weight: 700; color: var(--green); margin-bottom: 8px; }
+.cert-name-box input {
+  width: 100%; padding: 12px 14px; font-size: 17px; border: 1px solid var(--ink-20);
+  border-radius: var(--radius-sm); font-family: inherit;
+}
+.cert-name-box small { display: block; margin-top: 6px; color: var(--ink-60); }
+
+/* Druck: nur das Zertifikat, ohne Kopfleiste und Knoepfe, auf eine A4-Seite */
+@page { size: A4; margin: 12mm; }
+@media print {
+  .topnav, .cert-actions, .cert-name-box, .login-view, .footer { display: none !important; }
+  .content, .courses-view { animation: none !important; opacity: 1 !important; transform: none !important; }
+  body { background: #fff !important; }
+  .view:not(#certificate-view) { display: none !important; }
+  #certificate-view .layout, #certificate-view .content { display: block !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .certificate { margin: 0 !important; padding: 40px 36px !important; break-inside: avoid; page-break-inside: avoid;
+                 -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
 
 /* ═══════════════════════════════════════════════════════════════
    SITE FOOTER
@@ -1598,15 +1621,21 @@ details.box.fach .box-icon { background: var(--green); color: var(--lime); }
           </div>
 
           <div class="cert-footer-row">
-            <div class="cert-footer-item"><strong>Zertifikats-ID</strong><span id="cert-id">LPR-2026-000127</span></div>
+            <div class="cert-footer-item"><strong>Zertifikats-ID</strong><span id="cert-id">—</span></div>
             <div class="cert-footer-item"><strong>Ausgestellt am</strong><span id="cert-date">—</span></div>
             <div class="cert-footer-item"><strong>Gültig bis</strong><span id="cert-valid">—</span></div>
             <div class="cert-footer-item"><strong>Dauer</strong><span>210 Min.</span></div>
           </div>
         </div>
 
+        <div class="cert-name-box" id="cert-name-box" hidden>
+          <label for="cert-name-input">Dein vollständiger Name für das Zertifikat</label>
+          <input type="text" id="cert-name-input" autocomplete="name" placeholder="Vorname Nachname" oninput="App.setCertName(this.value)">
+          <small>So, wie er im Personalausweis steht. Ohne Namen gilt das Zertifikat nicht als Nachweis.</small>
+        </div>
+
         <div class="cert-actions">
-          <button class="cert-btn" onclick="App.printCert()">🖨 Als PDF drucken</button>
+          <button class="cert-btn" id="cert-print-btn" onclick="App.printCert()">🖨 Als PDF drucken</button>
           <button class="cert-btn secondary" onclick="App.goCourses()">Zurück zu Meine Kurse</button>
         </div>
       </main>
@@ -1722,9 +1751,36 @@ const App = {
     const fmt = d => d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
     document.getElementById('cert-date').textContent = fmt(now);
     document.getElementById('cert-valid').textContent = fmt(validUntil);
+    // Name aus dem Portal (?name=) hat Vorrang. Wer ueber den direkten Link
+    // (z. B. aus der Danke-Mail) kommt, traegt ihn hier selbst ein.
+    const box = document.getElementById('cert-name-box');
+    const input = document.getElementById('cert-name-input');
+    const ausPortal = (new URLSearchParams(location.search).get('name') || '').trim();
+    let gemerkt = '';
+    try { gemerkt = localStorage.getItem('lpr-cert-name') || ''; } catch (e) {}
+    box.hidden = !!ausPortal;
+    if (!ausPortal && input && !input.value) input.value = gemerkt;
+    this.setCertName(ausPortal || (input ? input.value : ''), !!ausPortal);
+  },
+
+  setCertName(wert, ausPortal) {
+    const name = (wert || '').trim().replace(/\s+/g, ' ');
+    document.getElementById('cert-name').textContent = name || 'Bitte Namen eintragen';
+    document.getElementById('cert-print-btn').disabled = name.length < 3;
+    if (!ausPortal) { try { localStorage.setItem('lpr-cert-name', name); } catch (e) {} }
+    // Zertifikats-ID aus Name und Ausstellungstag: gleich bei erneutem
+    // Aufruf am selben Tag, verschieden je Person. Frueher stand hier fuer
+    // alle dieselbe feste Nummer.
+    const d = new Date();
+    const tag = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+    let h = 0;
+    for (const ch of (name.toLowerCase() + '|' + tag)) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+    document.getElementById('cert-id').textContent = name ? 'LPR-' + tag + '-' + h.toString(36).toUpperCase().padStart(6, '0').slice(-6) : '—';
   },
 
   printCert() {
+    const name = (document.getElementById('cert-name').textContent || '').trim();
+    if (document.getElementById('cert-print-btn').disabled || !name) return;
     window.print();
   },
 
