@@ -821,13 +821,11 @@ const LESSON_CONTENT = {
 
     <h3 class="subsection">Beim Ausziehen: Reihenfolge umgekehrt, aber achtsam</h3>
     <p>Die Außenseite der PSA ist potenziell kontaminiert. Beim Ausziehen darf sie
-    weder Deine Haut noch Deine Kleidung berühren. Am besten: Kittel und Handschuhe
-    zuerst abstreifen und gleichzeitig einrollen, dann Brille, dann Maske.
-    Abschließend: Händedesinfektion.</p>
+    weder Deine Haut noch Deine Kleidung berühren. <strong>Die Reihenfolge:</strong> Handschuhe, Hände desinfizieren, Kittel, Brille, zuletzt die Maske, dann noch einmal Hände desinfizieren.</p>
 
     <div class="praxis" data-praxis='{"correct":"b","feedback":{"a":"Fast richtig, aber zwischen den Zimmern musst Du komplett wechseln — nicht nur die Handschuhe.","b":"Richtig. Jedes Zimmer ist eine eigene Einheit. Komplett neue PSA vor dem Betreten, und beim Verlassen alles verwerfen.","c":"Das führt zu Kreuzkontamination — Erreger aus Raum A gelangen so in Raum B.","d":"Nur bei bestimmten Erregern (z.B. MRSA) wäre das zusätzlich nötig — die Grundregel ist ein kompletter PSA-Wechsel."}}'>
       <div class="praxis-label">Praxis-Frage · Lektion 1.3</div>
-      <div class="praxis-scenario">Du hast gerade Frau A. im Zimmer 12 versorgt. Herr B. in Zimmer 14 wartet auf seine Medikamentengabe.</div>
+      <div class="praxis-scenario">Du warst gerade bei Frau A. im Zimmer 12. Herr B. in Zimmer 14 hat nach Dir gefragt.</div>
       <p class="praxis-prompt">Was machst Du mit der PSA auf dem Weg von Zimmer 12 zu Zimmer 14?</p>
       <div class="praxis-options">
         <button class="praxis-opt" data-key="a"><span class="praxis-opt-letter">A</span><span>Handschuhe wechseln, den Rest behalte ich an.</span></button>
