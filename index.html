@@ -561,7 +561,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   color: var(--ink);
   margin-bottom: 16px;
 }
-@media (max-width: 700px) { .lesson-title { font-size: 34px; } }
+@media (max-width: 700px) { .lesson-title { font-size: 30px; hyphens: auto; overflow-wrap: anywhere; } }
 
 .lesson-lede {
   font-size: 19px;
@@ -1316,6 +1316,7 @@ details.box.fach .box-icon { background: var(--green); color: var(--lime); }
   line-height: 1;
   margin-bottom: 20px;
 }
+@media (max-width: 600px) { .course-card { grid-template-columns: 1fr; gap: 16px; padding: 24px; } .course-card-cta { justify-self: start; } }
 @media (max-width: 600px) { .cert-title { font-size: 36px; } }
 .cert-subtitle { font-style: italic; color: var(--ink-60); font-size: 18px; margin-bottom: 40px; }
 .cert-body { font-size: 17px; color: var(--ink); margin-bottom: 16px; line-height: 1.6; }
@@ -1488,7 +1489,7 @@ details.box.fach .box-icon { background: var(--green); color: var(--lime); }
 </head>
 <body>
 
-<script src="kurs-inhalt.js?v20261130"></script>
+<script src="kurs-inhalt.js?v20261230"></script>
 
 <!-- ═══════════════════════════════════════════════════════════════
      APP HTML SKELETON
@@ -1791,6 +1792,15 @@ const App = {
     const pct = Math.round((completed / totalLessons) * 100);
 
     list.innerHTML = `
+      <div class="course-card" onclick="location.href='vorbereitung/'+location.search">
+        <div>
+          <div class="course-card-badge" style="background: var(--sand); color: var(--ink);">Freiwillig</div>
+          <div class="course-card-title">Vor der Einführung</div>
+          <div class="course-card-meta">Drei Fragen zum Einstimmen und was Du mitbringst</div>
+        </div>
+        <button class="course-card-cta">Ansehen →</button>
+      </div>
+
       <div class="course-card" onclick="App.goCourse()">
         <div>
           <div class="course-card-badge">Pflicht-Schulung</div>
@@ -1808,7 +1818,7 @@ const App = {
         <div>
           <div class="course-card-badge" style="background: var(--sand); color: var(--ink-60);">Demnächst</div>
           <div class="course-card-title">Erste Hilfe für Begleiter:innen</div>
-          <div class="course-card-meta">Start voraussichtlich Juni 2026 · 90 Min.</div>
+          <div class="course-card-meta">In Planung</div>
         </div>
         <button class="course-card-cta" style="background: var(--ink-20); color: var(--ink-60); cursor: not-allowed;" disabled>Nicht verfügbar</button>
       </div>
@@ -1817,7 +1827,7 @@ const App = {
         <div>
           <div class="course-card-badge" style="background: var(--sand); color: var(--ink-60);">Demnächst</div>
           <div class="course-card-title">Demenz &amp; Kommunikation</div>
-          <div class="course-card-meta">Start voraussichtlich Juli 2026 · 120 Min.</div>
+          <div class="course-card-meta">In Planung</div>
         </div>
         <button class="course-card-cta" style="background: var(--ink-20); color: var(--ink-60); cursor: not-allowed;" disabled>Nicht verfügbar</button>
       </div>
@@ -1906,7 +1916,7 @@ const App = {
     }
 
     const moduleColor = moduleById(lesson.moduleId).color;
-    const tag = moduleColor === 'lime' ? 'LPR-eigen' : 'Lektion';
+    const tag = moduleColor === 'lime' ? 'Vereinseigen' : 'Lektion';
     const tagClass = moduleColor === 'lime' ? 'lime' : '';
 
     const isDone = state.completed.has(id);

@@ -19,7 +19,7 @@ const COURSE = {
     {
       id: "m0",
       num: "00",
-      title: "Willkommen bei LPR",
+      title: "Willkommen bei uns",
       color: "lime",
       lessons: [
         {
@@ -171,7 +171,7 @@ const COURSE = {
         {
           id: "m3l3",
           num: "3.3",
-          title: "Kommunikation bei LPR",
+          title: "Kommunikation im Verein",
           duration: 8,
           type: "content",
         },
@@ -190,7 +190,7 @@ const COURSE = {
     {
       id: "m4",
       num: "04",
-      title: "LPR-Reisebegleitung",
+      title: "Reisebegleitung",
       color: "lime",
       lessons: [
         {
@@ -282,7 +282,7 @@ const LESSON_CONTENT = {
     <ul class="clean">
       <li><strong>Sitzwachen</strong> in Berliner Kliniken &mdash; und als Privatauftrag, zum Beispiel nachts in einer Pflegeeinrichtung</li>
       <li><strong>Demenzreisen</strong> &mdash; Begleitung von Familien, unter anderem in Rerik und Oberhof</li>
-      <li><strong>Alltagsbegleitung</strong> &mdash; anerkanntes Angebot nach § 45a SGB XI, Start im Februar 2027</li>
+      <li><strong>Alltagsbegleitung</strong> &mdash; anerkanntes Angebot nach § 45a SGB XI, Start im März 2027</li>
     </ul>
 
     <details class="box fach">
@@ -316,7 +316,7 @@ const LESSON_CONTENT = {
 
     <div class="moments">
       <div class="moments-header">
-        <div class="moments-kicker">LPR-Framework</div>
+        <div class="moments-kicker">Unser Rahmen</div>
         <h3 class="moments-title">Drei Filter für jede Entscheidung</h3>
       </div>
       <div class="moments-grid">
@@ -381,8 +381,8 @@ const LESSON_CONTENT = {
     <p>Wer nebenberuflich alte, kranke oder behinderte Menschen betreut, fällt unter
     § 3 Nr. 26 EStG. Steuer- und sozialabgabenfrei sind bis
     <strong>3.300 Euro pro Jahr</strong> (seit 2026, vorher 3.000 Euro). Darüber
-    laufen bei LPR die Sitzwachen, die Reisebegleitung und später die Alltagsbegleitung.</p>
-    <p>Je Sitzwache (8 Stunden) zahlt LPR bis 31.12.2026 100 Euro, Fachkräfte 150 Euro.
+    laufen bei uns die Sitzwachen, die Reisebegleitung und später die Alltagsbegleitung.</p>
+    <p>Je Sitzwache (8 Stunden) zahlt der Verein bis 31.12.2026 100 Euro, Fachkräfte 150 Euro.
     <strong>Ab 1.1.2027 gibt es einheitlich 125 Euro</strong> &mdash; für alle, weil wir
     reine Betreuung leisten (Beschluss der Mitgliederversammlung vom 21.11.2026).</p>
 
@@ -393,7 +393,7 @@ const LESSON_CONTENT = {
     gibt es nur eine der beiden Pauschalen.</p>
 
     <h3 class="subsection">Anstellung</h3>
-    <p>Bezahlte Tätigkeit mit Lohn, Steuern, Sozialabgaben &mdash; bei LPR
+    <p>Bezahlte Tätigkeit mit Lohn, Steuern, Sozialabgaben &mdash; bei uns
     derzeit nicht der Regelfall.</p>
 
     <h3 class="subsection">Du bekommst ALG I, Bürgergeld oder Grundsicherung?</h3>
@@ -414,7 +414,7 @@ const LESSON_CONTENT = {
     über die BGW unfallversichert</strong> (§ 2 Abs. 1 Nr. 9 SGB VII) &mdash; auch auf dem
     Weg zum und vom Einsatzort (Wegeunfall). Schäden, die im Dienst passieren, deckt
     die Betriebshaftpflicht des Vereins.</p>
-    <p><strong>Nicht versichert ist Behandlungspflege</strong> &mdash; also Medikamente,
+    <p><strong>Behandlungspflege gehört nicht zu Deiner Aufgabe</strong> &mdash; also Medikamente,
     Injektionen, Wundversorgung oder Vitalzeichenkontrolle auf Anordnung. Das gilt auch
     für Pflegefachkräfte, die bei uns als Sitzwache im Einsatz sind.</p>
 
@@ -494,12 +494,10 @@ const LESSON_CONTENT = {
     Einzelmaßnahme gegen nosokomiale Infektionen &mdash; Infektionen, die im
     Versorgungskontext entstehen.</p>
 
-    <div class="pullquote">
-      Auf einer durchschnittlichen Computermaus sitzen dreimal mehr Bakterien als auf Toilette und Türgriffen.
-    </div>
+    <div class="pullquote">Vorher schützt Du sie. Nachher schützt Du Dich und alle anderen.</div>
 
-    <p>Das klingt nach Anekdote, ist aber ein ernstes Argument: Erreger sitzen genau
-    dort, wo wir sie nicht erwarten. Und genau dort ist Basishygiene wichtig.</p>
+    <p>Erreger sitzen dort, wo viele Hände hinfassen: an der Klingel, am Bettrand,
+    auf dem Nachttisch, am Handy. Genau dort ist Basishygiene wichtig.</p>
 
     <details class="box laie">
       <summary>
@@ -700,7 +698,7 @@ const LESSON_CONTENT = {
       <li>Bei sichtbarer Verschmutzung</li>
       <li>Nach dem Toilettengang</li>
       <li>Vor und nach dem Essen</li>
-      <li>Bei Kontakt mit sporenbildenden Erregern (z.&nbsp;B. <em>Clostridium difficile</em>, Norovirus)</li>
+      <li>Nach Kontakt mit sporenbildenden Erregern (z.&nbsp;B. <em>Clostridioides difficile</em>): erst desinfizieren, dann waschen</li>
     </ul>
 
     <h3 class="subsection">Die richtige Reihenfolge am Dienstbeginn</h3>
@@ -969,13 +967,13 @@ const LESSON_CONTENT = {
       <div class="moments-grid">
         <div class="moment">
           <div class="moment-num">01</div>
-          <div class="moment-when">Quelle</div>
-          <div class="moment-why">Wo der Erreger sitzt: Wunde, Sekret, Oberfläche.</div>
+          <div class="moment-when">Erreger</div>
+          <div class="moment-why">Bakterium, Virus, Pilz, Parasit.</div>
         </div>
         <div class="moment">
           <div class="moment-num">02</div>
-          <div class="moment-when">Erreger</div>
-          <div class="moment-why">Bakterium, Virus, Pilz, Parasit.</div>
+          <div class="moment-when">Quelle</div>
+          <div class="moment-why">Wo der Erreger sitzt: Wunde, Sekret, Oberfläche.</div>
         </div>
         <div class="moment">
           <div class="moment-num">03</div>
@@ -1050,10 +1048,18 @@ const LESSON_CONTENT = {
     Achte auf: Zupfen an Zugängen, Wandern, Unruhe, verbale oder körperliche
     Aggression. Dokumentieren, ruhig ansprechen, Pflegefachkraft informieren.</p>
 
+    <p>Wird jemand laut, schnell oder plötzlich ganz still, sag früh etwas:
+    <em>&bdquo;Ich bin da.&ldquo;</em> &middot; <em>&bdquo;Was brauchen Sie gerade?&ldquo;</em> &middot;
+    <em>&bdquo;Ich hole jemanden, der helfen kann.&ldquo;</em> Dahinter stecken oft Angst, Schmerz, Durst oder
+    Verwirrung. Fühlst Du Dich bedroht, halte Abstand, geh raus und hol Hilfe. Rausgehen ist richtig.</p>
+
+    <p>Manche Häuser haben einen Kriseninterventionsraum. Dort gilt: <strong>Ich bleibe davor. Ich bin da.
+    Ich sage früh Bescheid.</strong> Alles Weitere fragst Du vor Ort.</p>
+
     <h3 class="subsection">Deine eigenen Risiken</h3>
     <ul class="clean">
       <li><strong>Stich- und Schnittverletzungen</strong> &mdash; Kanülen, Skalpelle, kaputte Ampullen</li>
-      <li><strong>Rücken</strong> &mdash; falsches Heben, ungünstige Körperpositionen</li>
+      <li><strong>Rücken</strong> &mdash; Ziehen, Heben, verdrehter Oberkörper</li>
       <li><strong>Infektionen</strong> &mdash; siehe Modul 1</li>
       <li><strong>Psychische Belastung</strong> &mdash; Sterbebegleitung, Aggression, lange Nächte</li>
     </ul>
@@ -1062,37 +1068,105 @@ const LESSON_CONTENT = {
       <span class="callout-label">Wichtig</span>
       <div class="callout-body">Bei Unsicherheit: immer die Pflegefachkraft informieren und Rücksprache halten. "Lieber einmal zu viel gefragt als einmal zu wenig" gilt uneingeschränkt.</div>
     </div>
+
+    <h2 class="section"><span class="num">3.</span>Dein erster Blick: Was stimmt hier nicht?</h2>
+    <p>Aus der Einführung kennst Du den Satz: <strong>Mensch, Klingel, Boden, meine Sachen.</strong>
+    Hier ist ein anderes Zimmer. Such vier Gefahren. Zwei Dinge sind harmlos.</p>
+    <img src="/bilder/zimmer-suchbild.jpg" width="1280" height="720" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block" alt="Gezeichnetes Patientenzimmer. Eine Frau schläft im Bett. Die Klingel liegt am Boden, ein orangefarbenes Kabel läuft durch das Zimmer, eine Handtasche steht im Weg, auf dem Nachttisch dampft eine Tasse. An der Wand hängt eine Uhr, ein Nachtlicht brennt.">
+    <details class="box laie">
+      <summary>
+        <div class="box-icon">?</div>
+        <div>
+          <span class="box-label">Auflösung</span>
+          <span>Diese vier &mdash; und was Du tust</span>
+        </div>
+        <span class="chevron">▾</span>
+      </summary>
+      <div class="box-content">
+        <ul class="clean">
+          <li><strong>Die Klingel liegt am Boden.</strong> In Reichweite legen. Das machst Du selbst.</li>
+          <li><strong>Deine Tasche steht im Weg.</strong> Wegräumen. Das machst Du selbst.</li>
+          <li><strong>Heißer Kaffee am Bett.</strong> Wegräumen. Das machst Du selbst.</li>
+          <li><strong>Das Kabel liegt im Weg.</strong> Absichern und die Pflege informieren.</li>
+        </ul>
+        <p>Harmlos sind die Uhr und das Nachtlicht. Beide helfen bei der Orientierung.</p>
+      </div>
+    </details>
+
+    <h3 class="subsection">Selbst tun oder Pflege holen?</h3>
+    <ul class="clean">
+      <li><strong>Das machst Du selbst:</strong> Klingel in Reichweite legen, eigene Sachen wegräumen, Brille oder Hörgerät nach Rückfrage anreichen</li>
+      <li><strong>Hier klingelst Du:</strong> Bett steht hoch oder rollt, jemand sitzt an der Bettkante und soll nicht aufstehen, eine Hand zupft am Zugang</li>
+      <li><strong>Nicht anfassen:</strong> eine benutzte Kanüle. Absichern und die Pflege rufen.</li>
+    </ul>
+    <p>Jedes Haus hat eigene Regeln. Du wirst vor Deinem ersten Dienst dort eingewiesen.</p>
   `,
 
   "m2l2": `
     <p class="lesson-lede">
-      Die eigene Körperhaltung am Patienten ist ein unterschätzter Faktor &mdash;
-      für Deine Gesundheit und für die Sicherheit der betreuten Person.
+      Wo Du sitzt und wo Du stehst, entscheidet mit darüber, ob eine Nacht sicher ist.
+      Der Satz dazu: <em>Ich sehe dich, ich erreiche die Klingel, und wir kommen beide raus.</em>
     </p>
 
-    <h2 class="section"><span class="num">1.</span>Grundregeln</h2>
-
+    <h2 class="section"><span class="num">1.</span>Wo sitzt Du?</h2>
+    <p>Vier Fragen helfen Dir in jedem Zimmer:</p>
     <ul class="clean">
-      <li><strong>Nah am Patienten arbeiten</strong>, nicht über größere Distanzen beugen</li>
-      <li><strong>Breitbeiniger Stand</strong> für Stabilität</li>
-      <li><strong>Aus den Beinen heben</strong>, nicht aus dem Rücken</li>
-      <li><strong>Lasten körpernah</strong> tragen</li>
-      <li><strong>Rumpf nicht verdrehen</strong> &mdash; stattdessen mit den Füßen drehen</li>
+      <li><strong>Sicht:</strong> Sehe ich Gesicht und Hände?</li>
+      <li><strong>Klingel:</strong> Erreiche ich sie, ohne mich zu strecken?</li>
+      <li><strong>Mein Weg:</strong> Komme ich zur Tür?</li>
+      <li><strong>Weg der anderen Person:</strong> Kann sie aufstehen, ohne über mich zu fallen?</li>
     </ul>
 
-    <div class="alert">
-      <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-      <div>
-        <div class="alert-title">Bett in die richtige Höhe bringen</div>
-        <div class="alert-body">Pflegebetten sind höhenverstellbar. Nutze das. Ein zu tiefes Bett ist der häufigste Grund für Rückenschmerzen nach einem Dienst. Beim Arbeiten auf Oberschenkelhöhe; beim Mobilisieren auf Hüfthöhe.</div>
-      </div>
+    <img src="/bilder/platz-gut.jpg" width="1280" height="720" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block" alt="Zimmer von oben. Die Sitzwache sitzt seitlich auf Höhe der Knie, auf der Türseite. Beide Wege zur Tür sind frei.">
+    <p><strong>Passt:</strong> etwas seitlich, auf der Türseite. Beide Wege sind frei.</p>
+    <img src="/bilder/platz-eng.jpg" width="1280" height="720" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block" alt="Zimmer von oben. Die Sitzwache sitzt im engen Spalt zwischen Bett und Wand, weit weg von der Tür.">
+    <p><strong>Riskant:</strong> im Spalt zwischen Bett und Wand. Die Klingel ist weit, und Du kommst schlecht hinaus.</p>
+
+    <h2 class="section"><span class="num">2.</span>Wenn sich die Lage ändert</h2>
+    <ul class="clean">
+      <li><strong>Jemand will aufstehen</strong> und darf es: seitlich stehen und stützen</li>
+      <li><strong>Die Anspannung steigt:</strong> aufstehen, Abstand, leicht seitlich, Hände offen</li>
+      <li><strong>Jemand wird aggressiv:</strong> mehr als eine Armlänge Abstand, besser 2 Meter. Nicht im Türrahmen stehen. Hilfe rufen und rausgehen.</li>
+      <li><strong>Jemand liegt am Boden:</strong> nicht hochheben. Ansprechen, klingeln oder rufen, dableiben.</li>
+    </ul>
+
+    <h2 class="section"><span class="num">3.</span>Richtig stützen</h2>
+    <img src="/bilder/stuetzen.jpg" width="1280" height="720" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block" alt="Eine Frau sitzt auf der Bettkante. Die Sitzwache steht seitlich neben ihr.">
+    <ol class="clean">
+      <li><strong>Seitlich stehen,</strong> nah am Körper, Füße hüftbreit, Knie locker</li>
+      <li><strong>Ansagen,</strong> was passiert: &bdquo;Wir stehen zusammen auf. Auf drei.&ldquo;</li>
+      <li><strong>Die Person drückt sich selbst hoch.</strong> Dein Arm gibt Halt.</li>
+      <li><strong>Nicht ziehen, nicht heben,</strong> den Rücken nicht verdrehen</li>
+      <li><strong>Kurz stehen bleiben:</strong> &bdquo;Geht es?&ldquo; Erst dann gehen</li>
+    </ol>
+
+    <h3 class="subsection">Hier stützt Du nicht, sondern klingelst</h3>
+    <ul class="clean">
+      <li>Aufstehen ist untersagt.</li>
+      <li>Die Person kann ihr Gewicht nicht tragen.</li>
+      <li>Ihr ist schwindelig.</li>
+      <li>Schläuche oder Kabel sind im Weg.</li>
+      <li>Du bist unsicher.</li>
+    </ul>
+
+    <div class="callout">
+      <span class="callout-label">Wichtig</span>
+      <div class="callout-body">Heben und Tragen gehören nie zu Deiner Aufgabe, auch nicht zu zweit. Fällt jemand: nicht hochheben, klingeln, dableiben. Das Bett stellt die Pflege ein.</div>
     </div>
 
-    <h2 class="section"><span class="num">2.</span>Sichere Positionen am Patienten</h2>
+    <div class="praxis" data-praxis='{"correct":"b","feedback":{"a":"Dann steht sie allein auf, und der Rollator ist zu weit weg.","b":"Genau. Schwindel heißt: nicht stützen, sondern klingeln. Du bleibst bei ihr.","c":"Ziehen kann euch beide aus dem Gleichgewicht bringen. Und bei Schwindel stützt Du nicht."}}'>
+      <div class="praxis-label">Praxis-Frage · Lektion 2.2</div>
+      <div class="praxis-scenario">Herr K. darf aufstehen und will zur Toilette. Auf der Bettkante sagt er: &bdquo;Mir dreht sich alles.&ldquo; Sein Rollator steht am Fenster.</div>
+      <p class="praxis-prompt">Was tust Du?</p>
+      <div class="praxis-options">
+        <button class="praxis-opt" data-key="a"><span class="praxis-opt-letter">A</span><span>Schnell den Rollator holen.</span></button>
+        <button class="praxis-opt" data-key="b"><span class="praxis-opt-letter">B</span><span>Bei ihm bleiben, ihn bitten sitzen zu bleiben, und klingeln.</span></button>
+        <button class="praxis-opt" data-key="c"><span class="praxis-opt-letter">C</span><span>Beide Hände nehmen und ihn vorsichtig hochziehen.</span></button>
+      </div>
+      <div class="praxis-reveal"></div>
+    </div>
 
-    <p>Beim Unterstützen beim Aufstehen, beim Wechseln der Position, beim Essen
-    anreichen &mdash; in allen Situationen gilt: Deine Körperhaltung beeinflusst die
-    Sicherheit der Person.</p>
+    <p>Jedes Haus hat eigene Regeln. Du wirst vor Deinem ersten Dienst dort eingewiesen.</p>
 
     <details class="box fach">
       <summary>
@@ -1110,7 +1184,8 @@ const LESSON_CONTENT = {
         statt heben; Bewegungen in Bahnen führen statt zu blockieren; die
         Selbstaktivität der Person nutzen.</p>
         <p>Ein Kinästhetik-Kurs ist kein Pflichtmodul, aber sehr zu empfehlen für
-        alle, die regelmäßig beim Aufstehen oder Umsetzen unterstützen.</p>
+        alle, die regelmäßig beim Aufstehen stützen. Als Sitzwache hebst und trägst Du nicht,
+        auch nicht mit Kurs.</p>
       </div>
     </details>
   `,
@@ -1151,11 +1226,11 @@ const LESSON_CONTENT = {
 
     <h2 class="section"><span class="num">2.</span>Was ist Deine Rolle?</h2>
 
-    <p>Gerade eine Sitzwache ist häufig <strong>die Alternative</strong> zu einer FEM.
-    Die Idee: eine Person ist unruhig, gefährdet sich selbst &mdash; statt sie zu
-    fixieren, sitzt jemand dabei, spricht, beruhigt, greift nur im Notfall ein.</p>
+    <p>Eine Person ist unruhig. Du sitzt dabei, sprichst, beruhigst und holst früh Hilfe.
+    Du hältst niemanden fest und öffnest keine Gurte. Ist ein Mensch fixiert, liegen Betreuung
+    und Verantwortung bei der Fachkraft. Du beobachtest und meldest.</p>
 
-    <div class="pullquote">Die Sitzwache ist das menschliche Alternativangebot zur Fixierung.</div>
+    <div class="pullquote">Manchmal hilft es schon, dass jemand da ist.</div>
 
     <h2 class="section"><span class="num">3.</span>Was wenn die Person aufstehen will?</h2>
 
@@ -1167,7 +1242,7 @@ const LESSON_CONTENT = {
     <ol class="clean">
       <li><strong>Ansprechen.</strong> "Herr S., möchten Sie etwas? Ich bin da." Oft reicht das.</li>
       <li><strong>Ursache suchen.</strong> Durst? Toilette? Schmerz? Angst? Wenn ja: helfen.</li>
-      <li><strong>Begleiten.</strong> Wenn Aufstehen sinnvoll ist, sicher begleiten &mdash; nicht dagegen arbeiten.</li>
+      <li><strong>Begleiten.</strong> Wenn Aufstehen erlaubt ist, seitlich stützen und mitgehen. Wenn nicht: dabeibleiben und klingeln.</li>
       <li><strong>Pflegefachkraft informieren.</strong> Bei zunehmender Unruhe, bei unklarer Ursache, bei Schmerzen.</li>
       <li><strong>Dokumentieren.</strong> Was war die Situation, was hast Du getan, wie hat die Person reagiert?</li>
     </ol>
@@ -1188,7 +1263,7 @@ const LESSON_CONTENT = {
 
   "m2l4": `
     <p class="lesson-lede">
-      Bei LPR sind alle versichert &mdash; auch Ehrenamtliche. Das heißt aber nicht,
+      Bei uns sind alle versichert &mdash; auch Ehrenamtliche. Das heißt aber nicht,
       dass Unfälle folgenlos bleiben. Die richtige Meldung ist der Schlüssel.
     </p>
 
@@ -1347,7 +1422,7 @@ const LESSON_CONTENT = {
       Regel Nummer eins: Wichtiges lieber einmal zu viel sagen als einmal zu wenig.
     </p>
 
-    <h2 class="section"><span class="num">1.</span>Kanäle bei LPR</h2>
+    <h2 class="section"><span class="num">1.</span>Kanäle im Verein</h2>
 
     <ul class="clean">
       <li><strong>Telefon und WhatsApp</strong> &mdash; 0174 3409116, für alles Dringende, Absagen, kurze Rückfragen</li>
@@ -1470,11 +1545,11 @@ const LESSON_CONTENT = {
       <li><strong>Den aktuellen Medikationsplan</strong> &mdash; als Ausdruck und als Foto</li>
       <li><strong>Die Krankenversicherungskarte</strong> und ggf. Auslandskrankenversicherungsunterlagen</li>
       <li><strong>Einwilligungen</strong> der Person oder Betreuer:in für medizinische Maßnahmen</li>
-      <li><strong>Deine Notfallnummer</strong> bei LPR &mdash; 0174 3409116</li>
+      <li><strong>Deine Notfallnummer</strong> beim Verein &mdash; 0174 3409116</li>
       <li><strong>Die Reise-Route</strong> mit nächstgelegenen Krankenhäusern</li>
     </ul>
 
-    <h2 class="section"><span class="num">2.</span>Das LPR-Notfallprotokoll</h2>
+    <h2 class="section"><span class="num">2.</span>Unser Notfallprotokoll</h2>
 
     <p>Bei einem medizinischen Notfall auf Reisen gehst Du in dieser Reihenfolge vor:</p>
 
@@ -1496,7 +1571,7 @@ const LESSON_CONTENT = {
           <div class="step-note">Sobald die akute Phase durch Rettungsdienst übernommen wurde.</div>
         </div></li>
         <li><div class="step-body">
-          <div class="step-action">4. LPR informieren</div>
+          <div class="step-action">4. Verein informieren</div>
           <div class="step-note">Auch wenn alles wieder im Griff scheint. Wir müssen Versicherung informieren und ggf. Weiterreise organisieren.</div>
         </div></li>
         <li><div class="step-body">
@@ -1517,7 +1592,7 @@ const LESSON_CONTENT = {
     <h2 class="section"><span class="num">3.</span>Nicht-medizinische Notfälle</h2>
 
     <p>Verlorene Dokumente, Diebstahl, Verspätungen, Unterbringungsprobleme &mdash;
-    das kommt alles vor. Auch hier: Ruhe bewahren, LPR informieren, alles
+    das kommt alles vor. Auch hier: Ruhe bewahren, den Verein informieren, alles
     dokumentieren. Wir helfen &mdash; aber Du bist vor Ort entscheidend.</p>
   `,
 
@@ -1562,7 +1637,7 @@ const LESSON_CONTENT = {
     <h2 class="section"><span class="num">3.</span>Wenn Angehörige stressig werden</h2>
 
     <p>Angehörige handeln oft aus Sorge &mdash; das muss man einordnen. Wenn die
-    Kommunikation aber eskaliert (zu viele Anrufe, Druck, Mikromanagement): LPR
+    Kommunikation aber eskaliert (zu viele Anrufe, Druck, Mikromanagement): den Verein
     informieren. Wir können vermitteln, Du musst das nicht allein tragen.</p>
   `,
 
@@ -1573,15 +1648,15 @@ const LESSON_CONTENT = {
       eingerichtet ist und was Du unterwegs brauchst.
     </p>
 
-    <h2 class="section"><span class="num">1.</span>Versicherungsschutz bei LPR</h2>
+    <h2 class="section"><span class="num">1.</span>Versicherungsschutz im Verein</h2>
 
-    <p>Alle Ehrenamtlichen bei LPR sind abgesichert &mdash; durch
+    <p>Alle Ehrenamtlichen bei uns sind abgesichert &mdash; durch
     den Verein versichert. Konkret:</p>
 
     <ul class="clean">
       <li><strong>Gesetzliche Unfallversicherung</strong> &mdash; Arbeits- und Wegeunfälle</li>
       <li><strong>Vereinshaftpflicht</strong> &mdash; Schäden, die Du während der Tätigkeit verursachen könntest</li>
-      <li><strong>Nicht versichert: Behandlungspflege</strong> &mdash; Medikamente, Injektionen, Wundversorgung. Das machst Du auch auf Reisen nicht.</li>
+      <li><strong>Behandlungspflege</strong> &mdash; Medikamente, Injektionen, Wundversorgung. Das machst Du auch auf Reisen nicht.</li>
     </ul>
 
     <div class="alert">
@@ -1634,7 +1709,7 @@ const LESSON_CONTENT = {
 
     <div class="callout">
       <span class="callout-label">Bottom Line</span>
-      <div class="callout-body">Wenn Du diese Schulung absolviert hast, die Standards anwendest und sorgfältig dokumentierst, bist Du rechtlich solide unterwegs. LPR als Verein trägt die Organisationsverantwortung, Du die Durchführungsverantwortung.</div>
+      <div class="callout-body">Wenn Du diese Schulung absolviert hast, die Standards anwendest und sorgfältig dokumentierst, bist Du rechtlich solide unterwegs. Der Verein trägt die Organisationsverantwortung, Du die Durchführungsverantwortung.</div>
     </div>
   `,
 
@@ -1703,12 +1778,12 @@ const QUIZZES = {
     passThreshold: 3,
     questions: [
       {
-        q: "Was ist bei der Arbeit am Patientenbett bezüglich der Bettenhöhe richtig?",
+        q: "Es ist eine ruhige Nacht, die Person ist sturzgefährdet. Wo steht Dein Stuhl?",
         options: [
-          "Je tiefer, desto besser &mdash; so kommt die Person leichter aus dem Bett",
-          "Beim Arbeiten auf Oberschenkelhöhe, beim Mobilisieren auf Hüfthöhe",
-          "Die Bettenhöhe ist unwichtig, Hauptsache die Person liegt bequem",
-          "Immer die maximale Höhe einstellen",
+          "Zwischen Bett und Wand, dort störst Du niemanden",
+          "Seitlich auf der Türseite: Du siehst sie, erreichst die Klingel, und beide Wege sind frei",
+          "Direkt an der Bettkante, damit sie nicht aufstehen kann",
+          "Neben der Tür, damit Du den Flur im Blick hast",
         ],
         correct: 1,
       },
@@ -1847,7 +1922,7 @@ const QUIZZES = {
         correct: 1,
       },
       {
-        q: "PPP bedeutet bei LPR:",
+        q: "PPP bedeutet bei uns:",
         options: [
           "Pflege, Planung, Praxis",
           "Purpose, Pulse, People",
@@ -1857,12 +1932,12 @@ const QUIZZES = {
         correct: 1,
       },
       {
-        q: "Eine Sitzwache ist das alternative Angebot zu welcher Maßnahme?",
+        q: "Jemand fällt neben dem Bett zu Boden und ist wach. Was tust Du?",
         options: [
-          "Zur Dokumentation",
-          "Zur Fixierung",
-          "Zur Medikamentengabe",
-          "Zur Bettruhe",
+          "Schnell aufhelfen, damit die Person nicht auskühlt",
+          "Nicht hochheben, ansprechen, klingeln oder rufen und dableiben",
+          "Hinauslaufen und auf dem Flur jemanden suchen",
+          "Warten, ob die Person allein aufsteht",
         ],
         correct: 1,
       },
