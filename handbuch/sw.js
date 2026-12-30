@@ -1,6 +1,6 @@
 // Handbuch offline: erst Netz (damit Aenderungen sofort ankommen), sonst Kopie.
-const CACHE = 'lpr-handbuch-v20261230';
-const DATEIEN = ['./', '../kurs-inhalt.js?v20261230', 'mitarbeitenden-handbuch.js?v20261230', '/bilder/zimmer-suchbild.jpg', '/bilder/platz-gut.jpg', '/bilder/platz-eng.jpg', '/bilder/stuetzen.jpg'];
+const CACHE = 'lpr-handbuch-v20261230b';
+const DATEIEN = ['./', '../kurs-inhalt.js?v20261230b', 'mitarbeitenden-handbuch.js?v20261230b', '/bilder/zimmer-suchbild.jpg', '/bilder/platz-gut.jpg', '/bilder/platz-eng.jpg', '/bilder/stuetzen.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(DATEIEN)).then(() => self.skipWaiting()));
